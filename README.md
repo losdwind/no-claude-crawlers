@@ -4,7 +4,38 @@
 
 Copy-paste `robots.txt` rules, framework configs, WAF/server hard-block snippets, official IP-range generation, and a zero-dependency CLI verifier to opt out of Anthropic/Claude crawlers.
 
-Interactive copy-paste page: **https://losdwind.github.io/no-claude-crawlers/**
+Interactive copy-paste page & policy: **https://losdwind.github.io/no-claude-crawlers/**
+
+## Policy — Reciprocity (No Access, No Crawl)
+
+Read the short MIT-style declaration in [`POLICY.md`](POLICY.md) ([简体中文](POLICY.zh-CN.md)):
+
+- When an AI vendor restricts access through broad regional blocks or opaque account bans while crawling the global open web to train and power its commercial products, site owners may opt out on the same terms.
+- This is a **web-crawling preference policy**, **not** an OSI software license, and does not modify any repository's code license.
+- Human visitors, standard search engines, and other crawlers remain unaffected; adoption is voluntary and reversible at any time via `--uninstall`.
+
+## One-command setup
+
+Idempotent POSIX shell script — auto-detects `public/robots.txt`, `static/robots.txt`, `dist/robots.txt`, or `robots.txt` and preserves existing rules and `Sitemap` lines:
+
+```sh
+# Strict mode (default — blocks all 5 Anthropic/Claude user agents)
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh
+
+# Training-only mode (blocks ClaudeBot + legacy tokens; allows search & user fetches)
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --mode training-only
+
+# Preview without modifying files
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --dry-run
+
+# Explicit file path
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --file ./public/robots.txt
+
+# Cleanly remove the block
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --uninstall
+```
+
+> In Next.js App Router projects (`src/app/robots.ts` or `app/robots.ts`), `install.sh` skips creating a conflicting static `robots.txt` and prints the exact snippet to paste instead.
 
 ## Anthropic / Claude user agents
 
@@ -122,6 +153,10 @@ Run parser unit tests:
 ```bash
 node scripts/check-site.mjs --self-test
 ```
+
+## CI / Automated check
+
+Copy [`examples/github-action-check.yml`](examples/github-action-check.yml) to `.github/workflows/check-no-claude.yml` to verify your live `robots.txt` weekly and on demand.
 
 ## Badge & adopters
 

@@ -1,0 +1,28 @@
+# Copy to .github/workflows/check-no-claude.yml in your site repository.
+# Runs weekly and on manual dispatch to verify your live robots.txt still
+# satisfies your chosen no-claude-crawlers policy.
+
+name: Check no-claude-crawlers policy
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1" # Weekly on Monday at 03:00 UTC
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify live robots.txt
+        env:
+          SITE_DOMAIN: example.com
+          REQUIRED_MODE: strict # or: training-only
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/losdwind/no-claude-crawlers/main/scripts/check-site.mjs -o check-site.mjs
+          node check-site.mjs "$SITE_DOMAIN" --require "$REQUIRED_MODE"
+
+      # Optional: preview current official Anthropic IP ranges for WAF/edge rules
+      # - name: Fetch official Anthropic IP rules
+      #   run: |
+      #     curl -fsSL https://raw.githubusercontent.com/losdwind/no-claude-crawlers/main/scripts/fetch-ip-rules.mjs -o fetch-ip-rules.mjs
+      #     node fetch-ip-rules.mjs --format cloudflare

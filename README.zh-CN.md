@@ -4,7 +4,38 @@
 
 开箱即用的 `robots.txt` 规则、框架配置、WAF / 服务端硬拦截片段、官方 IP 段生成脚本与零依赖命令行检测工具，用于按需禁止 Anthropic / Claude 爬虫抓取你的网站。
 
-在线复制页：**https://losdwind.github.io/no-claude-crawlers/**
+在线复制页与声明：**https://losdwind.github.io/no-claude-crawlers/**
+
+## 声明原则：对等互联（No Access, No Crawl）
+
+详见简短声明 [`POLICY.zh-CN.md`](POLICY.zh-CN.md)（[English](POLICY.md)）：
+
+- 开放网络建立在对等之上。如果一家 AI 厂商在地域准入或账号风控上单方面拒绝为大量开发者与用户提供正常服务，却依然通过爬虫在全球无差别抓取公开网页来训练和增强其商业产品，站点所有者有权按对等原则拒绝其抓取。
+- 本声明属于**网站爬取偏好协议**，**不是** OSI 意义上的开源代码许可证，不会改变任何代码仓库的许可协议。
+- 不影响正常人类访问、常规搜索引擎及其他爬虫；完全自愿，随时可通过 `--uninstall` 无痕移除。
+
+## 一键接入
+
+幂等 POSIX Shell 脚本 — 自动探测 `public/robots.txt`、`static/robots.txt`、`dist/robots.txt` 或根目录 `robots.txt`，保留原有规则和 `Sitemap`：
+
+```sh
+# 严格模式（默认，禁止全部 5 个 Anthropic / Claude 标识）
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh
+
+# 仅禁训练（拦 ClaudeBot + 旧标识，放行搜索与用户实时打开）
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --mode training-only
+
+# 仅预览不写文件
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --dry-run
+
+# 指定文件路径
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --file ./public/robots.txt
+
+# 一键无痕移除
+curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --uninstall
+```
+
+> 若检测到 Next.js App Router 项目（存在 `src/app/robots.ts` 或 `app/robots.ts`），脚本会跳过创建冲突的静态 `robots.txt`，直接输出可粘贴片段。
 
 ## Anthropic / Claude 爬虫标识
 
@@ -120,6 +151,10 @@ node scripts/check-site.mjs example.com --require training-only
 ```bash
 node scripts/check-site.mjs --self-test
 ```
+
+## CI 定时检测
+
+将 [`examples/github-action-check.yml`](examples/github-action-check.yml) 复制到站点的 `.github/workflows/check-no-claude.yml`，即可每周自动检测线上 `robots.txt` 是否仍满足目标策略。
 
 ## 徽章与登记列表
 

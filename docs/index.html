@@ -288,6 +288,50 @@
       text-underline-offset: 2px;
     }
 
+    .policy-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -4px 0 14px;
+    }
+
+    .policy-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .policy-list li {
+      font-size: 14px;
+      line-height: 1.55;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .policy-list li:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .policy-list strong {
+      font-weight: 600;
+    }
+
+    .hint-line {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hint-line code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--subtle);
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+
     @media (max-width: 600px) {
       .mode-group {
         grid-template-columns: 1fr;
@@ -313,6 +357,27 @@
         <button type="button" id="lang-zh">中文</button>
       </div>
     </header>
+
+    <section class="sheet" id="policy">
+      <h2 class="section-title" id="policy-title">No-Claude-Crawlers Policy (v1.0)</h2>
+      <p class="policy-meta" id="policy-meta">Reciprocity declaration · Web-crawling preference, not an OSI software license</p>
+      <ul class="policy-list">
+        <li><strong id="policy-principle-label">Principle — Reciprocity (No Access, No Crawl):</strong> <span id="policy-principle-text">The open web works on reciprocity. When an AI vendor restricts access through broad regional blocks or opaque account bans while continuing to crawl the global open web to train and power its commercial products, site owners have the right to opt out on the same terms.</span></li>
+        <li><strong id="policy-scope-label">Scope:</strong> <span id="policy-scope-text">strict (default) disallows ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web. training-only disallows ClaudeBot and legacy tokens while allowing search indexing and live user fetches.</span></li>
+        <li><strong id="policy-boundary-label">Boundaries:</strong> <span id="policy-boundary-text">Does not restrict human visitors, standard search engines, or other crawlers. Does not modify any repository's code license.</span></li>
+        <li><strong id="policy-sunset-label">Reversibility:</strong> <span id="policy-sunset-text">Voluntary and reversible at any time. Remove cleanly with --uninstall when access and crawling become reciprocal and transparent.</span></li>
+      </ul>
+    </section>
+
+    <section class="sheet" id="install">
+      <h2 class="section-title" id="install-title">One-command setup</h2>
+      <div class="code-header">
+        <span id="install-label">Idempotent POSIX shell script — preserves existing robots.txt and Sitemap</span>
+        <button type="button" class="copy-btn" data-copy-target="install-cmd">Copy</button>
+      </div>
+      <pre id="install-cmd">curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh</pre>
+      <p class="hint-line" id="install-hints">Preview: <code>--dry-run</code> · Custom path: <code>--file ./public/robots.txt</code> · Undo: <code>--uninstall</code></p>
+    </section>
 
     <section class="sheet">
       <div class="controls">
@@ -384,6 +449,8 @@
       <span id="footer-license">MIT License · Standalone open-source utility</span>
       <span>
         <a href="https://github.com/losdwind/no-claude-crawlers">GitHub</a> ·
+        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/POLICY.md">POLICY.md</a> ·
+        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/examples/github-action-check.yml">GitHub Action</a> ·
         <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/ADOPTERS.md">ADOPTERS.md</a> ·
         <a href="https://claude.com/crawling/bots.json">Official IP feed</a>
       </span>
@@ -564,6 +631,19 @@ server {
     const COPY = {
       en: {
         lead: 'Copy-paste robots.txt, framework configs, WAF rules, and CLI tools to opt your website out of Anthropic/Claude crawlers.',
+        policyTitle: 'No-Claude-Crawlers Policy (v1.0)',
+        policyMeta: 'Reciprocity declaration · Web-crawling preference, not an OSI software license',
+        policyPrincipleLabel: 'Principle — Reciprocity (No Access, No Crawl):',
+        policyPrincipleText: 'The open web works on reciprocity. When an AI vendor restricts access through broad regional blocks or opaque account bans while continuing to crawl the global open web to train and power its commercial products, site owners have the right to opt out on the same terms.',
+        policyScopeLabel: 'Scope:',
+        policyScopeText: 'strict (default) disallows ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web. training-only disallows ClaudeBot and legacy tokens while allowing search indexing and live user fetches.',
+        policyBoundaryLabel: 'Boundaries:',
+        policyBoundaryText: "Does not restrict human visitors, standard search engines, or other crawlers. Does not modify any repository's code license.",
+        policySunsetLabel: 'Reversibility:',
+        policySunsetText: 'Voluntary and reversible at any time. Remove cleanly with --uninstall when access and crawling become reciprocal and transparent.',
+        installTitle: 'One-command setup',
+        installLabel: 'Idempotent POSIX shell script — preserves existing robots.txt and Sitemap',
+        installHints: 'Preview: <code>--dry-run</code> · Custom path: <code>--file ./public/robots.txt</code> · Undo: <code>--uninstall</code>',
         strictTitle: 'Strict — Block all',
         strictDesc: 'Blocks ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web.',
         trainingTitle: 'Training-only — Block ClaudeBot',
@@ -582,6 +662,19 @@ server {
       },
       zh: {
         lead: '开箱即用的 robots.txt、框架配置、WAF 拦截规则与命令行检测工具，按需禁止 Anthropic/Claude 爬虫抓取你的站点。',
+        policyTitle: 'No-Claude-Crawlers 声明（v1.0）',
+        policyMeta: '对等互联声明 · 网站爬取偏好协议，不是开源代码许可证',
+        policyPrincipleLabel: '核心原则 — 对等互联（No Access, No Crawl）：',
+        policyPrincipleText: '开放网络建立在对等之上。如果一家 AI 厂商在地域准入或账号风控上单方面拒绝为大量开发者与用户提供正常服务，却依然通过爬虫在全球无差别抓取公开网页来训练和增强其商业产品，站点所有者同样有权按对等原则拒绝其抓取。',
+        policyScopeLabel: '生效范围：',
+        policyScopeText: 'strict（默认）禁止 ClaudeBot、Claude-SearchBot、Claude-User 及旧标识 anthropic-ai、Claude-Web；training-only 仅禁止模型训练采集，放行搜索索引与用户实时打开。',
+        policyBoundaryLabel: '明确边界：',
+        policyBoundaryText: '不影响正常人类访问、常规搜索引擎及其他爬虫，也不改变任何代码仓库的开源许可证。',
+        policySunsetLabel: '可撤销性：',
+        policySunsetText: '完全自愿且随时可逆；条件恢复对等透明时，执行 --uninstall 即可无痕移除。',
+        installTitle: '一键接入',
+        installLabel: '幂等 POSIX Shell 脚本 — 自动保留原有 robots.txt 与 Sitemap',
+        installHints: '预览变更：<code>--dry-run</code> · 指定路径：<code>--file ./public/robots.txt</code> · 一键还原：<code>--uninstall</code>',
         strictTitle: '严格模式 — 全禁',
         strictDesc: '禁止 ClaudeBot、Claude-SearchBot、Claude-User 以及旧版 anthropic-ai、Claude-Web。',
         trainingTitle: '仅禁训练 — 只拦 ClaudeBot',
@@ -609,6 +702,23 @@ server {
       document.getElementById('lang-zh').classList.toggle('active', state.lang === 'zh');
 
       document.getElementById('lead').textContent = t.lead;
+      document.getElementById('policy-title').textContent = t.policyTitle;
+      document.getElementById('policy-meta').textContent = t.policyMeta;
+      document.getElementById('policy-principle-label').textContent = t.policyPrincipleLabel;
+      document.getElementById('policy-principle-text').textContent = t.policyPrincipleText;
+      document.getElementById('policy-scope-label').textContent = t.policyScopeLabel;
+      document.getElementById('policy-scope-text').textContent = t.policyScopeText;
+      document.getElementById('policy-boundary-label').textContent = t.policyBoundaryLabel;
+      document.getElementById('policy-boundary-text').textContent = t.policyBoundaryText;
+      document.getElementById('policy-sunset-label').textContent = t.policySunsetLabel;
+      document.getElementById('policy-sunset-text').textContent = t.policySunsetText;
+      document.getElementById('install-title').textContent = t.installTitle;
+      document.getElementById('install-label').textContent = t.installLabel;
+      document.getElementById('install-hints').innerHTML = t.installHints;
+      document.getElementById('install-cmd').textContent =
+        state.mode === 'strict'
+          ? 'curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh'
+          : 'curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --mode training-only';
       document.getElementById('mode-strict-title').textContent = t.strictTitle;
       document.getElementById('mode-strict-desc').textContent = t.strictDesc;
       document.getElementById('mode-training-title').textContent = t.trainingTitle;
