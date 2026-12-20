@@ -1,0 +1,12 @@
+# Cloudflare WAF Custom Rule (Strict — block all Anthropic/Claude crawlers)
+# Dashboard: Security -> WAF -> Custom rules -> Create rule -> Edit expression
+# Action: Block
+#
+# Note: User-Agent headers can be spoofed. Combine with the live IP list from
+# `node scripts/fetch-ip-rules.mjs --format cloudflare` for hard enforcement.
+
+(lower(http.user_agent) contains "claudebot") or
+(lower(http.user_agent) contains "claude-searchbot") or
+(lower(http.user_agent) contains "claude-user") or
+(lower(http.user_agent) contains "anthropic-ai") or
+(lower(http.user_agent) contains "claude-web")

@@ -1,0 +1,8 @@
+# Apache (.htaccess) hard block (Strict — all Anthropic/Claude crawlers)
+# Requires mod_rewrite.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_USER_AGENT} (ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|Claude-Web) [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>

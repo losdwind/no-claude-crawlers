@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>no-claude-crawlers</title>
+  <style>
+    :root {
+      --bg: #EFECE6;
+      --paper: #FAF9F5;
+      --subtle: #F3F1EB;
+      --ink: #1D1D1F;
+      --muted: #5C5B57;
+      --border: #E2E0D7;
+      --mark: #E2E0D7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.25;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 600px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-switch button.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .sheet {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--subtle);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .mode-btn strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .mode-btn span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .mode-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .mode-btn.active span {
+      color: #D2D0C8;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+      background: var(--subtle);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--subtle);
+    }
+
+    .copy-btn.copied {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre;
+    }
+
+    .note {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    mark {
+      background: var(--mark);
+      color: var(--ink);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .cli-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .badge-preview {
+      display: inline-flex;
+      border-radius: 3px;
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      border: 1px solid var(--ink);
+    }
+
+    .badge-preview span:first-child {
+      background: var(--subtle);
+      color: var(--ink);
+      padding: 5px 8px;
+    }
+
+    .badge-preview span:last-child {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 5px 8px;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .mode-group {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+      }
+      .sheet {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="title">no-claude-crawlers</h1>
+        <p class="lead" id="lead">Copy-paste robots.txt, framework configs, WAF rules, and CLI tools to opt your website out of Anthropic/Claude crawlers.</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="lang-en" class="active">EN</button>
+        <button type="button" id="lang-zh">中文</button>
+      </div>
+    </header>
+
+    <section class="sheet">
+      <div class="controls">
+        <div class="mode-group" role="group" aria-label="Mode">
+          <button type="button" class="mode-btn active" data-mode="strict">
+            <strong id="mode-strict-title">Strict — Block all</strong>
+            <span id="mode-strict-desc">Blocks ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web.</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="training-only">
+            <strong id="mode-training-title">Training-only — Block ClaudeBot</strong>
+            <span id="mode-training-desc">Blocks model training (ClaudeBot + legacy tokens). Allows search and user fetches.</span>
+          </button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Stack">
+          <button type="button" class="tab-btn active" data-tab="robots">robots.txt</button>
+          <button type="button" class="tab-btn" data-tab="nextjs">Next.js</button>
+          <button type="button" class="tab-btn" data-tab="cloudflare">Cloudflare WAF</button>
+          <button type="button" class="tab-btn" data-tab="nginx">Nginx</button>
+          <button type="button" class="tab-btn" data-tab="caddy">Caddy</button>
+          <button type="button" class="tab-btn" data-tab="apache">Apache</button>
+        </div>
+      </div>
+
+      <div class="code-header">
+        <span id="snippet-meta">presets/strict/robots.txt</span>
+        <button type="button" class="copy-btn" id="copy-snippet">Copy</button>
+      </div>
+      <pre id="snippet-code"></pre>
+      <p class="note" id="mode-note"></p>
+    </section>
+
+    <section class="sheet">
+      <h2 class="section-title" id="cli-title">CLI tools (Node.js, zero dependencies)</h2>
+      <div class="cli-grid">
+        <div>
+          <div class="code-header">
+            <span id="cli-check-label">Check any site's robots.txt</span>
+            <button type="button" class="copy-btn" data-copy-target="cli-check-cmd">Copy</button>
+          </div>
+          <pre id="cli-check-cmd">node scripts/check-site.mjs example.com</pre>
+        </div>
+        <div>
+          <div class="code-header">
+            <span id="cli-ip-label">Generate hard-block IP rules from Anthropic's live feed (claude.com/crawling/bots.json)</span>
+            <button type="button" class="copy-btn" data-copy-target="cli-ip-cmd">Copy</button>
+          </div>
+          <pre id="cli-ip-cmd">node scripts/fetch-ip-rules.mjs --format cloudflare</pre>
+        </div>
+      </div>
+      <p class="note" id="enforcement-note">
+        <mark>robots.txt</mark> is voluntary. Anthropic documents that its official crawlers honor it, while User-Agent spoofing requires WAF, Nginx, Caddy, or official IP-range enforcement.
+      </p>
+    </section>
+
+    <section class="sheet">
+      <div class="badge-row">
+        <h2 class="section-title" id="badge-title" style="margin:0;">README badge</h2>
+        <span class="badge-preview" aria-hidden="true"><span>Claude crawlers</span><span>blocked</span></span>
+      </div>
+      <div class="code-header">
+        <span id="badge-label">Markdown snippet</span>
+        <button type="button" class="copy-btn" data-copy-target="badge-code">Copy</button>
+      </div>
+      <pre id="badge-code">[![Claude crawlers: blocked](https://img.shields.io/badge/Claude%20crawlers-blocked-1D1D1F)](https://github.com/losdwind/no-claude-crawlers)</pre>
+    </section>
+
+    <footer>
+      <span id="footer-license">MIT License · Standalone open-source utility</span>
+      <span>
+        <a href="https://github.com/losdwind/no-claude-crawlers">GitHub</a> ·
+        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/ADOPTERS.md">ADOPTERS.md</a> ·
+        <a href="https://claude.com/crawling/bots.json">Official IP feed</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    const SNIPPETS = {
+      strict: {
+        robots: {
+          meta: 'presets/strict/robots.txt',
+          code: `# no-claude-crawlers — strict mode (blocks all Anthropic/Claude crawlers)
+# Source: https://github.com/losdwind/no-claude-crawlers
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /`
+        },
+        nextjs: {
+          meta: 'presets/strict/nextjs-robots.ts',
+          code: `import type { MetadataRoute } from 'next';
+
+const claudeCrawlers = [
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'anthropic-ai',
+  'Claude-Web',
+];
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      { userAgent: '*', allow: '/' },
+      ...claudeCrawlers.map((userAgent) => ({
+        userAgent,
+        disallow: '/',
+      })),
+    ],
+    sitemap: 'https://example.com/sitemap.xml',
+  };
+}`
+        },
+        cloudflare: {
+          meta: 'presets/strict/cloudflare-waf.txt',
+          code: `(lower(http.user_agent) contains "claudebot") or
+(lower(http.user_agent) contains "claude-searchbot") or
+(lower(http.user_agent) contains "claude-user") or
+(lower(http.user_agent) contains "anthropic-ai") or
+(lower(http.user_agent) contains "claude-web")`
+        },
+        nginx: {
+          meta: 'presets/strict/nginx.conf',
+          code: `map $http_user_agent $block_claude_crawler {
+    default 0;
+    "~*(ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|Claude-Web)" 1;
+}
+
+server {
+    if ($block_claude_crawler) {
+        return 403;
+    }
+}`
+        },
+        caddy: {
+          meta: 'presets/strict/caddy.Caddyfile',
+          code: `example.com {
+\t@claude_crawlers {
+\t\theader_regexp User-Agent (?i)(ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|Claude-Web)
+\t}
+\trespond @claude_crawlers 403
+}`
+        },
+        apache: {
+          meta: 'presets/strict/apache.htaccess',
+          code: `<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_USER_AGENT} (ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|Claude-Web) [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>`
+        }
+      },
+      'training-only': {
+        robots: {
+          meta: 'presets/training-only/robots.txt',
+          code: `# no-claude-crawlers — training-only mode
+# Source: https://github.com/losdwind/no-claude-crawlers
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /`
+        },
+        nextjs: {
+          meta: 'presets/training-only/nextjs-robots.ts',
+          code: `import type { MetadataRoute } from 'next';
+
+const blockedClaudeCrawlers = ['ClaudeBot', 'anthropic-ai', 'Claude-Web'];
+const allowedClaudeCrawlers = ['Claude-SearchBot', 'Claude-User'];
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      { userAgent: '*', allow: '/' },
+      ...blockedClaudeCrawlers.map((userAgent) => ({
+        userAgent,
+        disallow: '/',
+      })),
+      ...allowedClaudeCrawlers.map((userAgent) => ({
+        userAgent,
+        allow: '/',
+      })),
+    ],
+    sitemap: 'https://example.com/sitemap.xml',
+  };
+}`
+        },
+        cloudflare: {
+          meta: 'presets/training-only/cloudflare-waf.txt',
+          code: `(lower(http.user_agent) contains "claudebot") or
+(lower(http.user_agent) contains "anthropic-ai") or
+(lower(http.user_agent) contains "claude-web")`
+        },
+        nginx: {
+          meta: 'presets/training-only/nginx.conf',
+          code: `map $http_user_agent $block_claude_training {
+    default 0;
+    "~*(ClaudeBot|anthropic-ai|Claude-Web)" 1;
+}
+
+server {
+    if ($block_claude_training) {
+        return 403;
+    }
+}`
+        },
+        caddy: {
+          meta: 'Generated (training-only)',
+          code: `example.com {
+\t@claude_training {
+\t\theader_regexp User-Agent (?i)(ClaudeBot|anthropic-ai|Claude-Web)
+\t}
+\trespond @claude_training 403
+}`
+        },
+        apache: {
+          meta: 'Generated (training-only)',
+          code: `<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_USER_AGENT} (ClaudeBot|anthropic-ai|Claude-Web) [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>`
+        }
+      }
+    };
+
+    const COPY = {
+      en: {
+        lead: 'Copy-paste robots.txt, framework configs, WAF rules, and CLI tools to opt your website out of Anthropic/Claude crawlers.',
+        strictTitle: 'Strict — Block all',
+        strictDesc: 'Blocks ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web.',
+        trainingTitle: 'Training-only — Block ClaudeBot',
+        trainingDesc: 'Blocks model training (ClaudeBot + legacy tokens). Allows search and user fetches.',
+        strictNote: 'Strict mode blocks training, Claude web search indexing, and live user-initiated URL fetches.',
+        trainingNote: 'Training-only mode excludes model training while keeping Claude search indexing and live user fetches enabled.',
+        cliTitle: 'CLI tools (Node.js, zero dependencies)',
+        cliCheckLabel: "Check any site's robots.txt",
+        cliIpLabel: "Generate hard-block IP rules from Anthropic's live feed (claude.com/crawling/bots.json)",
+        enforcementNote: '<mark>robots.txt</mark> is voluntary. Anthropic documents that its official crawlers honor it, while User-Agent spoofing requires WAF, Nginx, Caddy, or official IP-range enforcement.',
+        badgeTitle: 'README badge',
+        badgeLabel: 'Markdown snippet',
+        footerLicense: 'MIT License · Standalone open-source utility',
+        copy: 'Copy',
+        copied: 'Copied'
+      },
+      zh: {
+        lead: '开箱即用的 robots.txt、框架配置、WAF 拦截规则与命令行检测工具，按需禁止 Anthropic/Claude 爬虫抓取你的站点。',
+        strictTitle: '严格模式 — 全禁',
+        strictDesc: '禁止 ClaudeBot、Claude-SearchBot、Claude-User 以及旧版 anthropic-ai、Claude-Web。',
+        trainingTitle: '仅禁训练 — 只拦 ClaudeBot',
+        trainingDesc: '禁止模型训练采集（ClaudeBot 与旧版标识），保留搜索索引与用户实时打开。',
+        strictNote: '严格模式会同时禁止模型训练采集、Claude 联网搜索索引，以及用户主动贴链接时的实时抓取。',
+        trainingNote: '仅禁训练模式只拒绝模型训练数据集采集，不影响在 Claude 搜索结果中的收录和用户手动读取网页。',
+        cliTitle: '命令行工具（Node.js，零依赖）',
+        cliCheckLabel: '检测任意站点的 robots.txt 状态',
+        cliIpLabel: '从官方 IP 列表（claude.com/crawling/bots.json）生成硬拦截规则',
+        enforcementNote: '<mark>robots.txt</mark> 属于自愿遵守协议。Anthropic 官方声明会遵守它；如需防止伪造 UA 的采集，需配合 Cloudflare WAF、Nginx、Caddy 或官方 IP 段返回 403。',
+        badgeTitle: 'README 徽章',
+        badgeLabel: 'Markdown 片段',
+        footerLicense: 'MIT 协议 · 独立开源工具',
+        copy: '复制',
+        copied: '已复制'
+      }
+    };
+
+    let state = { lang: 'en', mode: 'strict', tab: 'robots' };
+
+    function render() {
+      const t = COPY[state.lang];
+      document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('lang-en').classList.toggle('active', state.lang === 'en');
+      document.getElementById('lang-zh').classList.toggle('active', state.lang === 'zh');
+
+      document.getElementById('lead').textContent = t.lead;
+      document.getElementById('mode-strict-title').textContent = t.strictTitle;
+      document.getElementById('mode-strict-desc').textContent = t.strictDesc;
+      document.getElementById('mode-training-title').textContent = t.trainingTitle;
+      document.getElementById('mode-training-desc').textContent = t.trainingDesc;
+      document.getElementById('mode-note').textContent = state.mode === 'strict' ? t.strictNote : t.trainingNote;
+      document.getElementById('cli-title').textContent = t.cliTitle;
+      document.getElementById('cli-check-label').textContent = t.cliCheckLabel;
+      document.getElementById('cli-ip-label').textContent = t.cliIpLabel;
+      document.getElementById('enforcement-note').innerHTML = t.enforcementNote;
+      document.getElementById('badge-title').textContent = t.badgeTitle;
+      document.getElementById('badge-label').textContent = t.badgeLabel;
+      document.getElementById('footer-license').textContent = t.footerLicense;
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+
+      const entry = SNIPPETS[state.mode][state.tab];
+      document.getElementById('snippet-meta').textContent = entry.meta;
+      document.getElementById('snippet-code').textContent = entry.code;
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        if (!btn.classList.contains('copied')) btn.textContent = t.copy;
+      });
+    }
+
+    async function copyText(text, btn) {
+      const t = COPY[state.lang];
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = t.copied;
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = COPY[state.lang].copy;
+        }, 1400);
+      } catch {
+        const range = document.createRange();
+        const fallbackEl = document.createElement('textarea');
+        fallbackEl.value = text;
+        document.body.appendChild(fallbackEl);
+        fallbackEl.select();
+        document.execCommand('copy');
+        document.body.removeChild(fallbackEl);
+        range.detach?.();
+      }
+    }
+
+    document.getElementById('lang-en').addEventListener('click', () => {
+      state.lang = 'en';
+      render();
+    });
+    document.getElementById('lang-zh').addEventListener('click', () => {
+      state.lang = 'zh';
+      render();
+    });
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById('copy-snippet').addEventListener('click', (e) => {
+      const text = document.getElementById('snippet-code').textContent;
+      copyText(text, e.currentTarget);
+    });
+
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const target = document.getElementById(e.currentTarget.dataset.copyTarget);
+        copyText(target.textContent, e.currentTarget);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

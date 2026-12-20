@@ -1,0 +1,11 @@
+# Caddy hard block (Strict — all Anthropic/Claude crawlers)
+# Add inside your site block.
+
+example.com {
+	@claude_crawlers {
+		header_regexp User-Agent (?i)(ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|Claude-Web)
+	}
+	respond @claude_crawlers 403
+
+	# ... existing directives ...
+}

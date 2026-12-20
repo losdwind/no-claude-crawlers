@@ -1,0 +1,25 @@
+# no-claude-crawlers — training-only mode
+# Blocks model training (ClaudeBot + legacy tokens) while allowing
+# Claude search indexing (Claude-SearchBot) and user-initiated fetches (Claude-User).
+# Source: https://github.com/losdwind/no-claude-crawlers
+#
+# Append these blocks to your existing robots.txt.
+# If creating a brand-new robots.txt, add:
+#   User-agent: *
+#   Allow: /
+# above the blocks below so other crawlers remain allowed.
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /

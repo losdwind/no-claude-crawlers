@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-20",
+  "vendor": "Anthropic",
+  "officialIpFeed": "https://claude.com/crawling/bots.json",
+  "active": [
+    {
+      "userAgent": "ClaudeBot",
+      "purpose": "AI model training data collection",
+      "status": "active"
+    },
+    {
+      "userAgent": "Claude-SearchBot",
+      "purpose": "Search indexing for Claude web search",
+      "status": "active"
+    },
+    {
+      "userAgent": "Claude-User",
+      "purpose": "On-demand fetch triggered by a Claude user prompt",
+      "status": "active"
+    }
+  ],
+  "deprecated": [
+    {
+      "userAgent": "anthropic-ai",
+      "purpose": "Legacy Anthropic crawler token (kept as defensive fallback)",
+      "status": "deprecated"
+    },
+    {
+      "userAgent": "Claude-Web",
+      "purpose": "Legacy Claude web fetcher token (kept as defensive fallback)",
+      "status": "deprecated"
+    }
+  ],
+  "modes": {
+    "strict": {
+      "description": "Block all active and legacy Anthropic/Claude crawlers (training, search indexing, and user-initiated fetches).",
+      "disallow": [
+        "ClaudeBot",
+        "Claude-SearchBot",
+        "Claude-User",
+        "anthropic-ai",
+        "Claude-Web"
+      ],
+      "allow": []
+    },
+    "training-only": {
+      "description": "Block model training (ClaudeBot) and legacy tokens while allowing Claude-SearchBot and Claude-User.",
+      "disallow": [
+        "ClaudeBot",
+        "anthropic-ai",
+        "Claude-Web"
+      ],
+      "allow": [
+        "Claude-SearchBot",
+        "Claude-User"
+      ]
+    }
+  }
+}

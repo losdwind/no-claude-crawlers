@@ -1,0 +1,8 @@
+# Cloudflare WAF Custom Rule (Training-only — block ClaudeBot + legacy tokens)
+# Allows Claude-SearchBot and Claude-User.
+# Dashboard: Security -> WAF -> Custom rules -> Create rule -> Edit expression
+# Action: Block
+
+(lower(http.user_agent) contains "claudebot") or
+(lower(http.user_agent) contains "anthropic-ai") or
+(lower(http.user_agent) contains "claude-web")
