@@ -6,17 +6,27 @@
   <title>no-claude-crawlers</title>
   <style>
     :root {
-      --bg: #EFECE6;
-      --paper: #FAF9F5;
-      --subtle: #F3F1EB;
-      --ink: #1D1D1F;
-      --muted: #5C5B57;
-      --border: #E2E0D7;
-      --mark: #E2E0D7;
+      --bg: #FFFFFF;
+      --surface: #F7F7F8;
+      --track: #F4F4F5;
+      --border: #EAEAEA;
+      --ink: #0A0A0A;
+      --muted: #666666;
+      --subtle: #888888;
+      --term-bg: #111111;
+      --term-fg: #FAFAFA;
+      --term-muted: #A1A1AA;
+      --term-border: #262626;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     html, body {
@@ -24,448 +34,604 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      line-height: 1.6;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .wrap {
-      max-width: 860px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 0 24px;
     }
 
-    header {
+    /* Header */
+    .topbar {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
+      height: 64px;
       gap: 16px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0;
-      line-height: 1.25;
-    }
-
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 600px;
-    }
-
-    .lang-switch {
+    .brand {
       display: inline-flex;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      border-radius: 6px;
-      overflow: hidden;
-      flex-shrink: 0;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
-    .lang-switch button {
+    .version {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lang-seg {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 6px;
+      background: var(--track);
+    }
+
+    .lang-seg button {
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 600;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 4px;
       cursor: pointer;
+      transition: color 120ms ease, background 120ms ease;
     }
 
-    .lang-switch button.active {
-      background: var(--ink);
-      color: var(--paper);
+    .lang-seg button.active {
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
-    .sheet {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px;
-      margin-bottom: 20px;
+    .nav-link {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color 120ms ease;
     }
 
-    .section-title {
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+    }
+
+    .hero h1 {
       margin: 0 0 12px;
-      font-size: 16px;
+      font-size: 40px;
       font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    html[lang="zh-CN"] .hero h1,
+    html[lang="zh-CN"] .section-label {
       letter-spacing: 0;
     }
 
-    .controls {
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .mode-row {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-bottom: 14px;
     }
 
-    .mode-group {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+    .mode-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--track);
     }
 
-    .mode-btn {
-      text-align: left;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
+    .mode-seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 12px;
       border-radius: 6px;
-      background: var(--subtle);
-      color: var(--ink);
       cursor: pointer;
-      transition: background 120ms ease, border-color 120ms ease;
+      transition: color 120ms ease, background 120ms ease;
     }
 
-    .mode-btn strong {
-      display: block;
+    .mode-seg button.active {
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .bot-list {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    /* Terminal bar */
+    .terminal {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--term-bg);
+      color: var(--term-fg);
+      border-radius: 10px;
+      padding: 14px 14px 14px 18px;
+      overflow: hidden;
+    }
+
+    .terminal-code {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.4;
+      scrollbar-width: none;
+    }
+
+    .terminal-code::-webkit-scrollbar {
+      display: none;
+    }
+
+    .terminal-prompt {
+      color: var(--term-muted);
+      user-select: none;
+      margin-right: 8px;
+    }
+
+    .term-copy {
+      flex-shrink: 0;
+      border: 1px solid var(--term-border);
+      background: transparent;
+      color: var(--term-muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+
+    .term-copy:hover {
+      color: var(--term-fg);
+      border-color: #404040;
+    }
+
+    .term-copy.copied {
+      background: var(--term-fg);
+      border-color: var(--term-fg);
+      color: var(--term-bg);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .action-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-pill {
+      border: 0;
+      background: transparent;
+      color: var(--subtle);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: color 120ms ease, background 120ms ease;
+    }
+
+    .action-pill:hover {
+      color: var(--ink);
+    }
+
+    .action-pill.active {
+      color: var(--ink);
+      background: var(--track);
+    }
+
+    .anchor-link {
+      font-size: 12px;
+      color: var(--subtle);
+      transition: color 120ms ease;
+    }
+
+    .anchor-link:hover {
+      color: var(--ink);
+    }
+
+    /* Sections */
+    .section {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-label {
+      margin: 0;
       font-size: 14px;
       font-weight: 600;
-      margin-bottom: 2px;
+      color: var(--ink);
     }
 
-    .mode-btn span {
-      display: block;
+    .section-link {
       font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
+      color: var(--subtle);
+      transition: color 120ms ease;
     }
 
-    .mode-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--paper);
+    .section-link:hover {
+      color: var(--ink);
     }
 
-    .mode-btn.active span {
-      color: #D2D0C8;
-    }
-
-    .tabs {
+    /* Underline tabs */
+    .tab-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      align-items: center;
+      gap: 20px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 5px;
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--subtle);
+      font-family: var(--sans);
       font-size: 13px;
       font-weight: 500;
+      padding: 0 0 10px;
       cursor: pointer;
+      white-space: nowrap;
+      transition: color 120ms ease;
     }
 
     .tab-btn:hover {
       color: var(--ink);
-      background: var(--subtle);
     }
 
     .tab-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--paper);
+      color: var(--ink);
     }
 
-    .code-header {
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    /* Light code block */
+    .code-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .code-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 8px;
+      padding: 8px 12px 8px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-meta {
+      font-family: var(--mono);
       font-size: 12px;
-      color: var(--muted);
+      color: var(--subtle);
     }
 
     .copy-btn {
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--ink);
-      padding: 4px 10px;
-      border-radius: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 5px;
       cursor: pointer;
+      transition: color 120ms ease, background 120ms ease;
     }
 
     .copy-btn:hover {
-      background: var(--subtle);
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.04);
     }
 
     .copy-btn.copied {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--paper);
+      color: var(--ink);
+      font-weight: 600;
     }
 
-    pre {
+    .code-box pre {
       margin: 0;
       padding: 16px;
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
       overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      line-height: 1.55;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
       color: var(--ink);
       white-space: pre;
     }
 
-    .note {
-      margin: 12px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    mark {
-      background: var(--mark);
-      color: var(--ink);
-      padding: 1px 4px;
-      border-radius: 3px;
-    }
-
-    .cli-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .badge-row {
+    .tool-box {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 12px 12px 16px;
     }
 
-    .badge-preview {
-      display: inline-flex;
-      border-radius: 3px;
-      overflow: hidden;
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1;
-      border: 1px solid var(--ink);
-    }
-
-    .badge-preview span:first-child {
-      background: var(--subtle);
+    .tool-code {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--ink);
-      padding: 5px 8px;
     }
 
-    .badge-preview span:last-child {
-      background: var(--ink);
-      color: var(--paper);
-      padding: 5px 8px;
-    }
-
-    footer {
-      margin-top: 24px;
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: space-between;
-    }
-
-    footer a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .policy-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin: -4px 0 14px;
-    }
-
-    .policy-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    /* Policy rows */
+    .policy-rows {
       display: grid;
-      gap: 10px;
+      gap: 14px;
     }
 
-    .policy-list li {
+    .policy-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 8px 20px;
       font-size: 14px;
       line-height: 1.55;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
     }
 
-    .policy-list li:first-child {
-      padding-top: 0;
-      border-top: 0;
+    .policy-key {
+      font-weight: 500;
+      color: var(--ink);
     }
 
-    .policy-list strong {
-      font-weight: 600;
-    }
-
-    .hint-line {
-      margin: 8px 0 0;
-      font-size: 12px;
+    .policy-val {
       color: var(--muted);
     }
 
-    .hint-line code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: var(--subtle);
-      padding: 1px 4px;
-      border-radius: 3px;
+    .policy-val code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    footer a:hover {
       color: var(--ink);
     }
 
     @media (max-width: 600px) {
-      .mode-group {
+      .hero {
+        padding: 40px 0 32px;
+      }
+      .hero h1 {
+        font-size: 32px;
+      }
+      .policy-row {
         grid-template-columns: 1fr;
+        gap: 2px;
       }
-      header {
-        flex-direction: column;
-      }
-      .sheet {
-        padding: 18px;
+      .tab-bar {
+        gap: 16px;
       }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div>
-        <h1 id="title">no-claude-crawlers</h1>
-        <p class="lead" id="lead">Copy-paste robots.txt, framework configs, WAF rules, and CLI tools to opt your website out of Anthropic/Claude crawlers.</p>
+    <header class="topbar">
+      <div class="brand">
+        <span>no-claude-crawlers</span>
+        <span class="version">v1.0</span>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" id="lang-en" class="active">EN</button>
-        <button type="button" id="lang-zh">中文</button>
+      <div class="topbar-right">
+        <div class="lang-seg" role="group" aria-label="Language">
+          <button type="button" id="lang-en" class="active">EN</button>
+          <button type="button" id="lang-zh">中文</button>
+        </div>
+        <a class="nav-link" href="https://github.com/losdwind/no-claude-crawlers">GitHub ↗</a>
       </div>
     </header>
 
-    <section class="sheet" id="policy">
-      <h2 class="section-title" id="policy-title">No-Claude-Crawlers Policy (v1.0)</h2>
-      <p class="policy-meta" id="policy-meta">Reciprocity declaration · Web-crawling preference, not an OSI software license</p>
-      <ul class="policy-list">
-        <li><strong id="policy-principle-label">Principle — Reciprocity (No Access, No Crawl):</strong> <span id="policy-principle-text">The open web works on reciprocity. When an AI vendor restricts access through broad regional blocks or opaque account bans while continuing to crawl the global open web to train and power its commercial products, site owners have the right to opt out on the same terms.</span></li>
-        <li><strong id="policy-scope-label">Scope:</strong> <span id="policy-scope-text">strict (default) disallows ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web. training-only disallows ClaudeBot and legacy tokens while allowing search indexing and live user fetches.</span></li>
-        <li><strong id="policy-boundary-label">Boundaries:</strong> <span id="policy-boundary-text">Does not restrict human visitors, standard search engines, or other crawlers. Does not modify any repository's code license.</span></li>
-        <li><strong id="policy-sunset-label">Reversibility:</strong> <span id="policy-sunset-text">Voluntary and reversible at any time. Remove cleanly with --uninstall when access and crawling become reciprocal and transparent.</span></li>
-      </ul>
-    </section>
+    <main>
+      <section class="hero">
+        <h1 id="hero-title">No Access, No Crawl.</h1>
+        <p class="hero-sub" id="hero-sub">Opt your site out of Anthropic crawlers in one command.</p>
 
-    <section class="sheet" id="install">
-      <h2 class="section-title" id="install-title">One-command setup</h2>
-      <div class="code-header">
-        <span id="install-label">Idempotent POSIX shell script — preserves existing robots.txt and Sitemap</span>
-        <button type="button" class="copy-btn" data-copy-target="install-cmd">Copy</button>
-      </div>
-      <pre id="install-cmd">curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh</pre>
-      <p class="hint-line" id="install-hints">Preview: <code>--dry-run</code> · Custom path: <code>--file ./public/robots.txt</code> · Undo: <code>--uninstall</code></p>
-    </section>
-
-    <section class="sheet">
-      <div class="controls">
-        <div class="mode-group" role="group" aria-label="Mode">
-          <button type="button" class="mode-btn active" data-mode="strict">
-            <strong id="mode-strict-title">Strict — Block all</strong>
-            <span id="mode-strict-desc">Blocks ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web.</span>
-          </button>
-          <button type="button" class="mode-btn" data-mode="training-only">
-            <strong id="mode-training-title">Training-only — Block ClaudeBot</strong>
-            <span id="mode-training-desc">Blocks model training (ClaudeBot + legacy tokens). Allows search and user fetches.</span>
-          </button>
+        <div class="mode-row">
+          <div class="mode-seg" role="group" aria-label="Mode">
+            <button type="button" class="mode-btn active" data-mode="strict" id="mode-strict">Strict</button>
+            <button type="button" class="mode-btn" data-mode="training-only" id="mode-training">Training-only</button>
+          </div>
+          <span class="bot-list" id="bot-list">ClaudeBot · Claude-SearchBot · Claude-User</span>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Stack">
+        <div class="terminal">
+          <div class="terminal-code"><span class="terminal-prompt">$</span><span id="install-cmd">curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh</span></div>
+          <button type="button" class="term-copy" id="copy-install">Copy</button>
+        </div>
+
+        <div class="action-row">
+          <div class="action-pills" role="group" aria-label="Command action">
+            <button type="button" class="action-pill active" data-action="install" id="act-install">Install</button>
+            <button type="button" class="action-pill" data-action="dry-run" id="act-dry-run">Preview</button>
+            <button type="button" class="action-pill" data-action="uninstall" id="act-uninstall">Undo</button>
+          </div>
+          <a class="anchor-link" href="#policy" id="policy-anchor">Policy ↓</a>
+        </div>
+      </section>
+
+      <section class="section" id="config">
+        <div class="tab-bar" role="tablist" aria-label="Stack">
           <button type="button" class="tab-btn active" data-tab="robots">robots.txt</button>
           <button type="button" class="tab-btn" data-tab="nextjs">Next.js</button>
-          <button type="button" class="tab-btn" data-tab="cloudflare">Cloudflare WAF</button>
+          <button type="button" class="tab-btn" data-tab="cloudflare">Cloudflare</button>
           <button type="button" class="tab-btn" data-tab="nginx">Nginx</button>
           <button type="button" class="tab-btn" data-tab="caddy">Caddy</button>
           <button type="button" class="tab-btn" data-tab="apache">Apache</button>
         </div>
-      </div>
 
-      <div class="code-header">
-        <span id="snippet-meta">presets/strict/robots.txt</span>
-        <button type="button" class="copy-btn" id="copy-snippet">Copy</button>
-      </div>
-      <pre id="snippet-code"></pre>
-      <p class="note" id="mode-note"></p>
-    </section>
-
-    <section class="sheet">
-      <h2 class="section-title" id="cli-title">CLI tools (Node.js, zero dependencies)</h2>
-      <div class="cli-grid">
-        <div>
-          <div class="code-header">
-            <span id="cli-check-label">Check any site's robots.txt</span>
-            <button type="button" class="copy-btn" data-copy-target="cli-check-cmd">Copy</button>
+        <div class="code-box">
+          <div class="code-head">
+            <span class="code-meta" id="snippet-meta">presets/strict/robots.txt</span>
+            <button type="button" class="copy-btn" id="copy-snippet">Copy</button>
           </div>
-          <pre id="cli-check-cmd">node scripts/check-site.mjs example.com</pre>
+          <pre id="snippet-code"></pre>
         </div>
-        <div>
-          <div class="code-header">
-            <span id="cli-ip-label">Generate hard-block IP rules from Anthropic's live feed (claude.com/crawling/bots.json)</span>
-            <button type="button" class="copy-btn" data-copy-target="cli-ip-cmd">Copy</button>
-          </div>
-          <pre id="cli-ip-cmd">node scripts/fetch-ip-rules.mjs --format cloudflare</pre>
-        </div>
-      </div>
-      <p class="note" id="enforcement-note">
-        <mark>robots.txt</mark> is voluntary. Anthropic documents that its official crawlers honor it, while User-Agent spoofing requires WAF, Nginx, Caddy, or official IP-range enforcement.
-      </p>
-    </section>
+      </section>
 
-    <section class="sheet">
-      <div class="badge-row">
-        <h2 class="section-title" id="badge-title" style="margin:0;">README badge</h2>
-        <span class="badge-preview" aria-hidden="true"><span>Claude crawlers</span><span>blocked</span></span>
-      </div>
-      <div class="code-header">
-        <span id="badge-label">Markdown snippet</span>
-        <button type="button" class="copy-btn" data-copy-target="badge-code">Copy</button>
-      </div>
-      <pre id="badge-code">[![Claude crawlers: blocked](https://img.shields.io/badge/Claude%20crawlers-blocked-1D1D1F)](https://github.com/losdwind/no-claude-crawlers)</pre>
-    </section>
+      <section class="section" id="policy">
+        <div class="section-head">
+          <h2 class="section-label" id="policy-heading">Policy v1.0</h2>
+          <a class="section-link" id="policy-file-link" href="https://github.com/losdwind/no-claude-crawlers/blob/main/POLICY.md">POLICY.md ↗</a>
+        </div>
+        <div class="policy-rows">
+          <div class="policy-row">
+            <div class="policy-key" id="p1-key">Reciprocity</div>
+            <div class="policy-val" id="p1-val">When a vendor blocks regions or accounts while crawling the global web, sites may opt out equally.</div>
+          </div>
+          <div class="policy-row">
+            <div class="policy-key" id="p2-key">Scope</div>
+            <div class="policy-val" id="p2-val">Claude crawlers only. Human visitors, search engines, and repo licenses stay untouched.</div>
+          </div>
+          <div class="policy-row">
+            <div class="policy-key" id="p3-key">Reversible</div>
+            <div class="policy-val" id="p3-val">Voluntary and reversible anytime via <code>--uninstall</code>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tools">
+        <div class="tab-bar" role="tablist" aria-label="Tools">
+          <button type="button" class="tab-btn active" data-tool="verify" id="tool-verify">Verify</button>
+          <button type="button" class="tab-btn" data-tool="ip" id="tool-ip">IP Rules</button>
+          <button type="button" class="tab-btn" data-tool="badge" id="tool-badge">Badge</button>
+        </div>
+        <div class="tool-box">
+          <div class="tool-code" id="tool-code">node scripts/check-site.mjs example.com</div>
+          <button type="button" class="copy-btn" id="copy-tool">Copy</button>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      <span id="footer-license">MIT License · Standalone open-source utility</span>
-      <span>
-        <a href="https://github.com/losdwind/no-claude-crawlers">GitHub</a> ·
-        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/POLICY.md">POLICY.md</a> ·
-        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/examples/github-action-check.yml">GitHub Action</a> ·
-        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/ADOPTERS.md">ADOPTERS.md</a> ·
-        <a href="https://claude.com/crawling/bots.json">Official IP feed</a>
-      </span>
+      <span id="footer-license">MIT License</span>
+      <div class="footer-links">
+        <a href="https://github.com/losdwind/no-claude-crawlers">GitHub</a>
+        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/POLICY.md">POLICY.md</a>
+        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/examples/github-action-check.yml">Action</a>
+        <a href="https://github.com/losdwind/no-claude-crawlers/blob/main/ADOPTERS.md">Adopters</a>
+        <a href="https://claude.com/crawling/bots.json">IP Feed</a>
+      </div>
     </footer>
   </div>
 
   <script>
+    const INSTALL_URL = 'https://losdwind.github.io/no-claude-crawlers/install.sh';
+
     const SNIPPETS = {
       strict: {
         robots: {
           meta: 'presets/strict/robots.txt',
-          code: `# no-claude-crawlers — strict mode (blocks all Anthropic/Claude crawlers)
-# Source: https://github.com/losdwind/no-claude-crawlers
-
-User-agent: ClaudeBot
+          code: `User-agent: ClaudeBot
 Disallow: /
 
 User-agent: Claude-SearchBot
@@ -547,10 +713,7 @@ server {
       'training-only': {
         robots: {
           meta: 'presets/training-only/robots.txt',
-          code: `# no-claude-crawlers — training-only mode
-# Source: https://github.com/losdwind/no-claude-crawlers
-
-User-agent: ClaudeBot
+          code: `User-agent: ClaudeBot
 Disallow: /
 
 User-agent: anthropic-ai
@@ -569,21 +732,15 @@ Allow: /`
           meta: 'presets/training-only/nextjs-robots.ts',
           code: `import type { MetadataRoute } from 'next';
 
-const blockedClaudeCrawlers = ['ClaudeBot', 'anthropic-ai', 'Claude-Web'];
-const allowedClaudeCrawlers = ['Claude-SearchBot', 'Claude-User'];
+const blocked = ['ClaudeBot', 'anthropic-ai', 'Claude-Web'];
+const allowed = ['Claude-SearchBot', 'Claude-User'];
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: '*', allow: '/' },
-      ...blockedClaudeCrawlers.map((userAgent) => ({
-        userAgent,
-        disallow: '/',
-      })),
-      ...allowedClaudeCrawlers.map((userAgent) => ({
-        userAgent,
-        allow: '/',
-      })),
+      ...blocked.map((userAgent) => ({ userAgent, disallow: '/' })),
+      ...allowed.map((userAgent) => ({ userAgent, allow: '/' })),
     ],
     sitemap: 'https://example.com/sitemap.xml',
   };
@@ -609,7 +766,7 @@ server {
 }`
         },
         caddy: {
-          meta: 'Generated (training-only)',
+          meta: 'training-only/caddy.Caddyfile',
           code: `example.com {
 \t@claude_training {
 \t\theader_regexp User-Agent (?i)(ClaudeBot|anthropic-ai|Claude-Web)
@@ -618,7 +775,7 @@ server {
 }`
         },
         apache: {
-          meta: 'Generated (training-only)',
+          meta: 'training-only/apache.htaccess',
           code: `<IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteCond %{HTTP_USER_AGENT} (ClaudeBot|anthropic-ai|Claude-Web) [NC]
@@ -628,72 +785,82 @@ server {
       }
     };
 
+    const TOOLS = {
+      verify: 'node scripts/check-site.mjs example.com',
+      ip: 'node scripts/fetch-ip-rules.mjs --format cloudflare',
+      badge: '[![Claude crawlers: blocked](https://img.shields.io/badge/Claude%20crawlers-blocked-111111)](https://github.com/losdwind/no-claude-crawlers)'
+    };
+
     const COPY = {
       en: {
-        lead: 'Copy-paste robots.txt, framework configs, WAF rules, and CLI tools to opt your website out of Anthropic/Claude crawlers.',
-        policyTitle: 'No-Claude-Crawlers Policy (v1.0)',
-        policyMeta: 'Reciprocity declaration · Web-crawling preference, not an OSI software license',
-        policyPrincipleLabel: 'Principle — Reciprocity (No Access, No Crawl):',
-        policyPrincipleText: 'The open web works on reciprocity. When an AI vendor restricts access through broad regional blocks or opaque account bans while continuing to crawl the global open web to train and power its commercial products, site owners have the right to opt out on the same terms.',
-        policyScopeLabel: 'Scope:',
-        policyScopeText: 'strict (default) disallows ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web. training-only disallows ClaudeBot and legacy tokens while allowing search indexing and live user fetches.',
-        policyBoundaryLabel: 'Boundaries:',
-        policyBoundaryText: "Does not restrict human visitors, standard search engines, or other crawlers. Does not modify any repository's code license.",
-        policySunsetLabel: 'Reversibility:',
-        policySunsetText: 'Voluntary and reversible at any time. Remove cleanly with --uninstall when access and crawling become reciprocal and transparent.',
-        installTitle: 'One-command setup',
-        installLabel: 'Idempotent POSIX shell script — preserves existing robots.txt and Sitemap',
-        installHints: 'Preview: <code>--dry-run</code> · Custom path: <code>--file ./public/robots.txt</code> · Undo: <code>--uninstall</code>',
-        strictTitle: 'Strict — Block all',
-        strictDesc: 'Blocks ClaudeBot, Claude-SearchBot, Claude-User, anthropic-ai, and Claude-Web.',
-        trainingTitle: 'Training-only — Block ClaudeBot',
-        trainingDesc: 'Blocks model training (ClaudeBot + legacy tokens). Allows search and user fetches.',
-        strictNote: 'Strict mode blocks training, Claude web search indexing, and live user-initiated URL fetches.',
-        trainingNote: 'Training-only mode excludes model training while keeping Claude search indexing and live user fetches enabled.',
-        cliTitle: 'CLI tools (Node.js, zero dependencies)',
-        cliCheckLabel: "Check any site's robots.txt",
-        cliIpLabel: "Generate hard-block IP rules from Anthropic's live feed (claude.com/crawling/bots.json)",
-        enforcementNote: '<mark>robots.txt</mark> is voluntary. Anthropic documents that its official crawlers honor it, while User-Agent spoofing requires WAF, Nginx, Caddy, or official IP-range enforcement.',
-        badgeTitle: 'README badge',
-        badgeLabel: 'Markdown snippet',
-        footerLicense: 'MIT License · Standalone open-source utility',
+        heroTitle: 'No Access, No Crawl.',
+        heroSub: 'Opt your site out of Anthropic crawlers in one command.',
+        modeStrict: 'Strict',
+        modeTraining: 'Training-only',
+        botsStrict: 'ClaudeBot · Claude-SearchBot · Claude-User',
+        botsTraining: 'ClaudeBot',
+        actInstall: 'Install',
+        actDryRun: 'Preview',
+        actUninstall: 'Undo',
+        policyAnchor: 'Policy ↓',
+        policyHeading: 'Policy v1.0',
+        policyFileHref: 'https://github.com/losdwind/no-claude-crawlers/blob/main/POLICY.md',
+        policyFileText: 'POLICY.md ↗',
+        p1Key: 'Reciprocity',
+        p1Val: 'When a vendor blocks regions or accounts while crawling the global web, sites may opt out equally.',
+        p2Key: 'Scope',
+        p2Val: 'Claude crawlers only. Human visitors, search engines, and repo licenses stay untouched.',
+        p3Key: 'Reversible',
+        p3Val: 'Voluntary and reversible anytime via <code>--uninstall</code>.',
+        toolVerify: 'Verify',
+        toolIp: 'IP Rules',
+        toolBadge: 'Badge',
+        footerLicense: 'MIT License',
         copy: 'Copy',
         copied: 'Copied'
       },
       zh: {
-        lead: '开箱即用的 robots.txt、框架配置、WAF 拦截规则与命令行检测工具，按需禁止 Anthropic/Claude 爬虫抓取你的站点。',
-        policyTitle: 'No-Claude-Crawlers 声明（v1.0）',
-        policyMeta: '对等互联声明 · 网站爬取偏好协议，不是开源代码许可证',
-        policyPrincipleLabel: '核心原则 — 对等互联（No Access, No Crawl）：',
-        policyPrincipleText: '开放网络建立在对等之上。如果一家 AI 厂商在地域准入或账号风控上单方面拒绝为大量开发者与用户提供正常服务，却依然通过爬虫在全球无差别抓取公开网页来训练和增强其商业产品，站点所有者同样有权按对等原则拒绝其抓取。',
-        policyScopeLabel: '生效范围：',
-        policyScopeText: 'strict（默认）禁止 ClaudeBot、Claude-SearchBot、Claude-User 及旧标识 anthropic-ai、Claude-Web；training-only 仅禁止模型训练采集，放行搜索索引与用户实时打开。',
-        policyBoundaryLabel: '明确边界：',
-        policyBoundaryText: '不影响正常人类访问、常规搜索引擎及其他爬虫，也不改变任何代码仓库的开源许可证。',
-        policySunsetLabel: '可撤销性：',
-        policySunsetText: '完全自愿且随时可逆；条件恢复对等透明时，执行 --uninstall 即可无痕移除。',
-        installTitle: '一键接入',
-        installLabel: '幂等 POSIX Shell 脚本 — 自动保留原有 robots.txt 与 Sitemap',
-        installHints: '预览变更：<code>--dry-run</code> · 指定路径：<code>--file ./public/robots.txt</code> · 一键还原：<code>--uninstall</code>',
-        strictTitle: '严格模式 — 全禁',
-        strictDesc: '禁止 ClaudeBot、Claude-SearchBot、Claude-User 以及旧版 anthropic-ai、Claude-Web。',
-        trainingTitle: '仅禁训练 — 只拦 ClaudeBot',
-        trainingDesc: '禁止模型训练采集（ClaudeBot 与旧版标识），保留搜索索引与用户实时打开。',
-        strictNote: '严格模式会同时禁止模型训练采集、Claude 联网搜索索引，以及用户主动贴链接时的实时抓取。',
-        trainingNote: '仅禁训练模式只拒绝模型训练数据集采集，不影响在 Claude 搜索结果中的收录和用户手动读取网页。',
-        cliTitle: '命令行工具（Node.js，零依赖）',
-        cliCheckLabel: '检测任意站点的 robots.txt 状态',
-        cliIpLabel: '从官方 IP 列表（claude.com/crawling/bots.json）生成硬拦截规则',
-        enforcementNote: '<mark>robots.txt</mark> 属于自愿遵守协议。Anthropic 官方声明会遵守它；如需防止伪造 UA 的采集，需配合 Cloudflare WAF、Nginx、Caddy 或官方 IP 段返回 403。',
-        badgeTitle: 'README 徽章',
-        badgeLabel: 'Markdown 片段',
-        footerLicense: 'MIT 协议 · 独立开源工具',
+        heroTitle: '不对等，不抓取',
+        heroSub: '一行命令，拒绝 Anthropic 爬虫抓取你的站点。',
+        modeStrict: '全禁',
+        modeTraining: '仅禁训练',
+        botsStrict: 'ClaudeBot · Claude-SearchBot · Claude-User',
+        botsTraining: 'ClaudeBot',
+        actInstall: '接入',
+        actDryRun: '预览',
+        actUninstall: '撤销',
+        policyAnchor: '声明 ↓',
+        policyHeading: 'Policy v1.0',
+        policyFileHref: 'https://github.com/losdwind/no-claude-crawlers/blob/main/POLICY.zh-CN.md',
+        policyFileText: 'POLICY.zh-CN.md ↗',
+        p1Key: '对等原则',
+        p1Val: '厂商封禁地区或账号却全球抓取，站点有权对等拒绝。',
+        p2Key: '生效边界',
+        p2Val: '仅限 Claude 爬虫，不影响人类访问、搜索引擎与代码协议。',
+        p3Key: '随时可撤',
+        p3Val: '完全自愿，随时运行 <code>--uninstall</code> 无痕移除。',
+        toolVerify: '检测',
+        toolIp: 'IP 规则',
+        toolBadge: '徽章',
+        footerLicense: 'MIT 协议',
         copy: '复制',
         copied: '已复制'
       }
     };
 
-    let state = { lang: 'en', mode: 'strict', tab: 'robots' };
+    const initialLang = new URLSearchParams(window.location.search).get('lang') === 'zh' ? 'zh' : 'en';
+    const state = { lang: initialLang, mode: 'strict', action: 'install', tab: 'robots', tool: 'verify' };
+
+    function buildCommand() {
+      const base = `curl -fsSL ${INSTALL_URL} | sh`;
+      if (state.action === 'uninstall') {
+        return `${base} -s -- --uninstall`;
+      }
+      const flags = [];
+      if (state.mode === 'training-only') flags.push('--mode training-only');
+      if (state.action === 'dry-run') flags.push('--dry-run');
+      return flags.length ? `${base} -s -- ${flags.join(' ')}` : base;
+    }
 
     function render() {
       const t = COPY[state.lang];
@@ -701,72 +868,80 @@ server {
       document.getElementById('lang-en').classList.toggle('active', state.lang === 'en');
       document.getElementById('lang-zh').classList.toggle('active', state.lang === 'zh');
 
-      document.getElementById('lead').textContent = t.lead;
-      document.getElementById('policy-title').textContent = t.policyTitle;
-      document.getElementById('policy-meta').textContent = t.policyMeta;
-      document.getElementById('policy-principle-label').textContent = t.policyPrincipleLabel;
-      document.getElementById('policy-principle-text').textContent = t.policyPrincipleText;
-      document.getElementById('policy-scope-label').textContent = t.policyScopeLabel;
-      document.getElementById('policy-scope-text').textContent = t.policyScopeText;
-      document.getElementById('policy-boundary-label').textContent = t.policyBoundaryLabel;
-      document.getElementById('policy-boundary-text').textContent = t.policyBoundaryText;
-      document.getElementById('policy-sunset-label').textContent = t.policySunsetLabel;
-      document.getElementById('policy-sunset-text').textContent = t.policySunsetText;
-      document.getElementById('install-title').textContent = t.installTitle;
-      document.getElementById('install-label').textContent = t.installLabel;
-      document.getElementById('install-hints').innerHTML = t.installHints;
-      document.getElementById('install-cmd').textContent =
-        state.mode === 'strict'
-          ? 'curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh'
-          : 'curl -fsSL https://losdwind.github.io/no-claude-crawlers/install.sh | sh -s -- --mode training-only';
-      document.getElementById('mode-strict-title').textContent = t.strictTitle;
-      document.getElementById('mode-strict-desc').textContent = t.strictDesc;
-      document.getElementById('mode-training-title').textContent = t.trainingTitle;
-      document.getElementById('mode-training-desc').textContent = t.trainingDesc;
-      document.getElementById('mode-note').textContent = state.mode === 'strict' ? t.strictNote : t.trainingNote;
-      document.getElementById('cli-title').textContent = t.cliTitle;
-      document.getElementById('cli-check-label').textContent = t.cliCheckLabel;
-      document.getElementById('cli-ip-label').textContent = t.cliIpLabel;
-      document.getElementById('enforcement-note').innerHTML = t.enforcementNote;
-      document.getElementById('badge-title').textContent = t.badgeTitle;
-      document.getElementById('badge-label').textContent = t.badgeLabel;
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-sub').textContent = t.heroSub;
+      document.getElementById('mode-strict').textContent = t.modeStrict;
+      document.getElementById('mode-training').textContent = t.modeTraining;
+      document.getElementById('bot-list').textContent = state.mode === 'strict' ? t.botsStrict : t.botsTraining;
+      document.getElementById('install-cmd').textContent = buildCommand();
+
+      document.getElementById('act-install').textContent = t.actInstall;
+      document.getElementById('act-dry-run').textContent = t.actDryRun;
+      document.getElementById('act-uninstall').textContent = t.actUninstall;
+      document.getElementById('policy-anchor').textContent = t.policyAnchor;
+
+      document.getElementById('policy-heading').textContent = t.policyHeading;
+      const policyLink = document.getElementById('policy-file-link');
+      policyLink.href = t.policyFileHref;
+      policyLink.textContent = t.policyFileText;
+
+      document.getElementById('p1-key').textContent = t.p1Key;
+      document.getElementById('p1-val').textContent = t.p1Val;
+      document.getElementById('p2-key').textContent = t.p2Key;
+      document.getElementById('p2-val').textContent = t.p2Val;
+      document.getElementById('p3-key').textContent = t.p3Key;
+      document.getElementById('p3-val').innerHTML = t.p3Val;
+
+      document.getElementById('tool-verify').textContent = t.toolVerify;
+      document.getElementById('tool-ip').textContent = t.toolIp;
+      document.getElementById('tool-badge').textContent = t.toolBadge;
+      document.getElementById('tool-code').textContent = TOOLS[state.tool];
       document.getElementById('footer-license').textContent = t.footerLicense;
 
       document.querySelectorAll('.mode-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.mode === state.mode);
       });
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
+      document.querySelectorAll('.action-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.action === state.action);
+      });
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+      document.querySelectorAll('[data-tool]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tool === state.tool);
       });
 
       const entry = SNIPPETS[state.mode][state.tab];
       document.getElementById('snippet-meta').textContent = entry.meta;
       document.getElementById('snippet-code').textContent = entry.code;
 
-      document.querySelectorAll('.copy-btn').forEach((btn) => {
-        if (!btn.classList.contains('copied')) btn.textContent = t.copy;
+      ['copy-install', 'copy-snippet', 'copy-tool'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el.classList.contains('copied')) el.textContent = t.copy;
       });
     }
 
     async function copyText(text, btn) {
-      const t = COPY[state.lang];
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = t.copied;
+      const done = () => {
+        btn.textContent = COPY[state.lang].copied;
         btn.classList.add('copied');
-        setTimeout(() => {
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(() => {
           btn.classList.remove('copied');
           btn.textContent = COPY[state.lang].copy;
         }, 1400);
+      };
+      try {
+        await navigator.clipboard.writeText(text);
+        done();
       } catch {
-        const range = document.createRange();
-        const fallbackEl = document.createElement('textarea');
-        fallbackEl.value = text;
-        document.body.appendChild(fallbackEl);
-        fallbackEl.select();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand('copy');
-        document.body.removeChild(fallbackEl);
-        range.detach?.();
+        document.body.removeChild(ta);
+        done();
       }
     }
 
@@ -786,23 +961,35 @@ server {
       });
     });
 
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
+    document.querySelectorAll('.action-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.action = btn.dataset.action;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.tab = btn.dataset.tab;
         render();
       });
     });
 
-    document.getElementById('copy-snippet').addEventListener('click', (e) => {
-      const text = document.getElementById('snippet-code').textContent;
-      copyText(text, e.currentTarget);
+    document.querySelectorAll('[data-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tool = btn.dataset.tool;
+        render();
+      });
     });
 
-    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        const target = document.getElementById(e.currentTarget.dataset.copyTarget);
-        copyText(target.textContent, e.currentTarget);
-      });
+    document.getElementById('copy-install').addEventListener('click', (e) => {
+      copyText(document.getElementById('install-cmd').textContent, e.currentTarget);
+    });
+    document.getElementById('copy-snippet').addEventListener('click', (e) => {
+      copyText(document.getElementById('snippet-code').textContent, e.currentTarget);
+    });
+    document.getElementById('copy-tool').addEventListener('click', (e) => {
+      copyText(document.getElementById('tool-code').textContent, e.currentTarget);
     });
 
     render();
