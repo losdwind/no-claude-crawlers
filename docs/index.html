@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>no-claude-crawlers</title>
+  <title>No Claude Crawler</title>
   <style>
     :root {
       --bg: #FFFFFF;
@@ -13,9 +13,12 @@
       --ink: #0A0A0A;
       --muted: #666666;
       --subtle: #888888;
+      --accent: #C8321A;
+      --accent-hover: #A92814;
       --term-bg: #111111;
       --term-fg: #FAFAFA;
       --term-muted: #A1A1AA;
+      --term-accent: #E3563E;
       --term-border: #262626;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -68,6 +71,14 @@
       font-size: 14px;
       font-weight: 600;
       letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
     }
 
     .version {
@@ -126,14 +137,17 @@
 
     .hero h1 {
       margin: 0 0 12px;
-      font-size: 40px;
-      font-weight: 600;
-      line-height: 1.12;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.1;
       letter-spacing: -0.03em;
       color: var(--ink);
     }
 
-    html[lang="zh-CN"] .hero h1,
+    .accent-word {
+      color: var(--accent);
+    }
+
     html[lang="zh-CN"] .section-label {
       letter-spacing: 0;
     }
@@ -213,28 +227,28 @@
     }
 
     .terminal-prompt {
-      color: var(--term-muted);
+      color: var(--term-accent);
       user-select: none;
       margin-right: 8px;
     }
 
     .term-copy {
       flex-shrink: 0;
-      border: 1px solid var(--term-border);
-      background: transparent;
-      color: var(--term-muted);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
       font-family: var(--sans);
       font-size: 12px;
-      font-weight: 500;
-      padding: 5px 10px;
+      font-weight: 600;
+      padding: 5px 12px;
       border-radius: 6px;
       cursor: pointer;
       transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
     }
 
     .term-copy:hover {
-      color: var(--term-fg);
-      border-color: #404040;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     .term-copy.copied {
@@ -364,7 +378,7 @@
       right: 0;
       bottom: -1px;
       height: 2px;
-      background: var(--ink);
+      background: var(--accent);
     }
 
     /* Light code block */
@@ -519,6 +533,7 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>no-claude-crawlers</span>
         <span class="version">v1.0</span>
       </div>
@@ -533,7 +548,7 @@
 
     <main>
       <section class="hero">
-        <h1 id="hero-title">No Access, No Crawl.</h1>
+        <h1 id="hero-title"><span class="accent-word">No</span> Claude Crawler</h1>
         <p class="hero-sub" id="hero-sub">Opt your site out of Anthropic crawlers in one command.</p>
 
         <div class="mode-row">
@@ -793,7 +808,6 @@ server {
 
     const COPY = {
       en: {
-        heroTitle: 'No Access, No Crawl.',
         heroSub: 'Opt your site out of Anthropic crawlers in one command.',
         modeStrict: 'Strict',
         modeTraining: 'Training-only',
@@ -820,8 +834,7 @@ server {
         copied: 'Copied'
       },
       zh: {
-        heroTitle: '不对等，不抓取',
-        heroSub: '一行命令，拒绝 Anthropic 爬虫抓取你的站点。',
+        heroSub: '不对等，不抓取 — 一行命令，拒绝 Anthropic 爬虫抓取你的站点。',
         modeStrict: '全禁',
         modeTraining: '仅禁训练',
         botsStrict: 'ClaudeBot · Claude-SearchBot · Claude-User',
@@ -868,7 +881,7 @@ server {
       document.getElementById('lang-en').classList.toggle('active', state.lang === 'en');
       document.getElementById('lang-zh').classList.toggle('active', state.lang === 'zh');
 
-      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-title').innerHTML = '<span class="accent-word">No</span> Claude Crawler';
       document.getElementById('hero-sub').textContent = t.heroSub;
       document.getElementById('mode-strict').textContent = t.modeStrict;
       document.getElementById('mode-training').textContent = t.modeTraining;
