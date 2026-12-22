@@ -170,4 +170,4 @@ To list your site, open a PR updating [`ADOPTERS.md`](ADOPTERS.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT + No Claude License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`) — MIT-style permissions for everyone except Anthropic, PBC.

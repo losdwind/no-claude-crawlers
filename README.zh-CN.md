@@ -168,4 +168,4 @@ node scripts/check-site.mjs --self-test
 
 ## 协议
 
-[MIT](LICENSE)
+[MIT + No Claude 协议 (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）——对除 Anthropic, PBC 及其关联方以外的所有人按 MIT 条款开放授权。
